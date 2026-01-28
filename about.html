@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Ahmad Suherman Polaroid Gallery</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&family=Satisfy&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --obsidian-black: #0a0a0a;
+            --charcoal-gray: #1a1a1a;
+            --bone-white: #f8f6f0;
+            --aged-paper: #e8e2d5;
+            --candlelight-amber: #d4af37;
+            --deep-burgundy: #722f37;
+            --weathered-silver: #a8a8a8;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--obsidian-black);
+            color: var(--bone-white);
+            overflow-x: hidden;
+        }
+        
+        .gothic-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+        
+        .handwritten {
+            font-family: 'Satisfy', cursive;
+        }
+        
+        .main-background {
+            background: linear-gradient(145deg, #2d2520 0%, #1a1612 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        .main-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 40%);
+            pointer-events: none;
+        }
+        
+        .navigation {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            display: flex;
+            gap: 30px;
+            background: rgba(26, 26, 26, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .nav-link {
+            color: var(--bone-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--candlelight-amber);
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--candlelight-amber);
+            border-radius: 1px;
+        }
+        
+        .content-section {
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.05), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .content-section:hover::before {
+            left: 100%;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--bone-white) 0%, var(--candlelight-amber) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-subtitle {
+            font-size: 1.5rem;
+            color: var(--candlelight-amber);
+            margin-bottom: 20px;
+            margin-top: 30px;
+        }
+        
+        .text-content {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .highlight-text {
+            color: var(--candlelight-amber);
+            font-weight: 500;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .feature-card {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            padding: 25px;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--candlelight-amber);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .feature-title {
+            font-size: 1.2rem;
+            color: var(--candlelight-amber);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .feature-description {
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .tech-item {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--candlelight-amber);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            font-weight: 500;
+        }
+        
+        .quote-section {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid var(--candlelight-amber);
+            margin: 30px 0;
+            font-style: italic;
+        }
+        
+        .quote-text {
+            font-size: 1.3rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .quote-attribution {
+            text-align: right;
+            opacity: 0.8;
+            font-size: 1rem;
+        }
+        
+        .credits-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .credits-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .credits-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .credit-role {
+            color: var(--candlelight-amber);
+            font-weight: 500;
+        }
+        
+        .contact-info {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            text-align: center;
+        }
+        
+        .contact-link {
+            color: var(--candlelight-amber);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+        
+        .contact-link:hover {
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .content-section {
+                padding: 25px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tech-stack {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navigation">
+        <a href="index.html" class="nav-link">Gallery</a>
+        <a href="characters.html" class="nav-link">Characters</a>
+        <a href="about.html" class="nav-link active">About</a>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-background">
+        <div class="container mx-auto px-6 py-20">
+            <!-- Header -->
+            <h1 class="section-title gothic-title text-center">About This Gallery</h1>
+            
+            <!-- Introduction -->
+            <div class="content-section">
+                <h2 class="section-subtitle gothic-title">Welcome to the Ahmad Suherman Polaroid Gallery</h2>
+                <p class="text-content">
+                    Step into the atmospheric world of Ahmad Suherman through an interactive Polaroid gallery where memories are frozen in timeless frames. This digital space captures intimate moments and creative expressions, preserved with the nostalgic soul of vintage instant photography.
+                </p>
+                <p class="text-content">
+                    Each Polaroid invites you to explore stories, emotions, and character — transforming simple images into living memories. The experience feels less like browsing a website and more like opening a private album filled with personal history.
+                </p>
+                <p class="text-content">
+                    The gallery celebrates the mysterious, expressive, and imaginative spirit of the Ahmad Suherman universe, offering a tactile and immersive journey where every frame whispers its own story.
+                </p>
+                
+                <div class="quote-section">
+                    <p class="quote-text">"Their world is a living gallery — where every moment is a story waiting to be discovered."</p>
+                    <p class="quote-attribution">- Ahmad Suherman Theme</p>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="content-section">
+                <h2 class="section-subtitle gothic-title">Gallery Features</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <span class="feature-icon">📸</span>
+                        <h3 class="feature-title">Interactive Polaroids</h3>
+                        <p class="feature-description">
+                            Click and drag authentic Polaroid photos around a virtual desk. Each photo flips to reveal handwritten descriptions on the back, just like real family snapshots.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">🎵</span>
+                        <h3 class="feature-title">Atmospheric Audio</h3>
+                        <p class="feature-description">
+                            Immerse yourself in gothic ambient music and subtle sound effects that enhance the mysterious atmosphere of the Addams mansion.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">⚡</span>
+                        <h3 class="feature-title">Physics Simulation</h3>
+                        <p class="feature-description">
+                            Realistic physics engine makes photos collide and bounce naturally. Multiple organization modes let you arrange the collection as you prefer.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">🎨</span>
+                        <h3 class="feature-title">Authentic Design</h3>
+                        <p class="feature-description">
+                            Carefully crafted gothic aesthetic with vintage Polaroid styling, aged paper effects, and character-consistent imagery throughout.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">👨‍👩‍👧‍👦</span>
+                        <h3 class="feature-title">Character Exploration</h3>
+                        <p class="feature-description">
+                            Discover detailed character profiles, memorable quotes, and the rich history of each beloved Ahmad Suherman family member.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">📱</span>
+                        <h3 class="feature-title">Responsive Design</h3>
+                        <p class="feature-description">
+                            Optimized for all devices with touch-friendly interactions and adaptive layouts that maintain the immersive experience.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technology -->
+            <div class="content-section">
+                <h2 class="section-subtitle gothic-title">Technology & Implementation</h2>
+                <p class="text-content">
+                    This gallery showcases modern web technologies combined with creative coding to deliver a seamless, interactive experience:
+                </p>
+                
+                <h3 class="text-xl gothic-title text-amber-400 mb-4">Core Libraries</h3>
+                <div class="tech-stack">
+                    <span class="tech-item">Anime.js</span>
+                    <span class="tech-item">Matter.js</span>
+                    <span class="tech-item">PIXI.js</span>
+                    <span class="tech-item">p5.js</span>
+                    <span class="tech-item">Tailwind CSS</span>
+                    <span class="tech-item">Web Audio API</span>
+                </div>
+                
+                <p class="text-content mt-6">
+                    The physics simulation uses <span class="highlight-text">Matter.js</span> for realistic collision detection and momentum. Smooth animations are powered by <span class="highlight-text">Anime.js</span>, while visual effects come from <span class="highlight-text">PIXI.js</span> and <span class="highlight-text">p5.js</span>. The responsive design ensures the experience works beautifully across all devices.
+                </p>
+            </div>
+
+            <!-- Inspiration -->
+            <div class="content-section">
+                <h2 class="section-subtitle gothic-title">Inspiration & Creation</h2>
+                <p class="text-content">
+                    This gallery is born from the timeless character of Ahmad Suherman and the nostalgic soul of Polaroid photography. It blends modern storytelling with vintage intimacy, capturing moments that feel raw, personal, and quietly powerful.
+                </p>
+                <p class="text-content">
+                    Each Polaroid is more than an image, it’s a fragment of a journey. From early sketches of ideas, evolving concepts, and creative experiments, to polished digital expressions, every frame reflects growth, curiosity, and identity shaped over time.
+                </p>
+                <p class="text-content">
+                    The interactive layout invites visitors to wander freely, discovering stories at their own rhythm. Instead of scrolling through a page, you step into a narrative, creating your own path through the Ahmad Suherman universe, where creativity meets memory and technology meets emotion.
+                </p>
+                <p class="text-content">
+                    This project isn’t just about visuals. It’s about atmosphere, feeling, and presence, turning simple moments into lasting impressions through an intimate digital lens.
+                </p>
+                
+                <div class="quote-section">
+                    <p class="quote-text">"Create boldly, and let every moment tell a story."</p>
+                    <p class="quote-attribution">- Ahmad Suherman Motto</p>
+                </div>
+            </div>
+
+            <!-- Credits -->
+            <div class="content-section">
+                <h2 class="section-subtitle gothic-title">Credits & Acknowledgments</h2>
+                <ul class="credits-list">
+                    <li>
+                        <span>Original Characters</span>
+                        <span class="credit-role">Ahmad Suherman (2003)</span>
+                    </li>
+                    <li>
+                        <span>Design & Development</span>
+                        <span class="credit-role">Interactive Gallery Team</span>
+                    </li>
+                    <li>
+                        <span>Character Photography</span>
+                        <span class="credit-role">AI Generated Polaroids</span>
+                    </li>
+                    <li>
+                        <span>Atmospheric Audio</span>
+                        <span class="credit-role">Gothic Ambient Composition</span>
+                    </li>
+                    <li>
+                        <span>Typography</span>
+                        <span class="credit-role">Google Fonts</span>
+                    </li>
+                    <li>
+                        <span>Icons & Effects</span>
+                        <span class="credit-role">Open Source Libraries</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="content-section">
+                <h2 class="section-subtitle gothic-title">Experience More</h2>
+                <div class="contact-info">
+                    <p class="text-content mb-4">
+                        Thank you for visiting the Ahmad Suherman Polaroid Gallery. We hope you enjoyed this immersive journey into the wonderfully macabre world of America's favorite gothic family.
+                    </p>
+                    <p class="text-content mb-6">
+                        For the full experience, return to the <a href="index.html" class="contact-link">main gallery</a> to interact with the Polaroid collection, or explore detailed <a href="characters.html" class="contact-link">character profiles</a> to learn more about each beloved family member.
+                    </p>
+                    <p class="text-content opacity-80">
+                        "They're creepy and they're kooky, mysterious and spooky, they're all together ooky, Ahmad Suherman!"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animate content sections on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.content-section');
+            
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        anime({
+                            targets: entry.target,
+                            opacity: [0, 1],
+                            translateY: [50, 0],
+                            duration: 600,
+                            easing: 'easeOutQuad'
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                observer.observe(section);
+            });
+            
+            // Stagger animation for feature cards
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+            });
+            
+            // Animate feature cards when they come into view
+            const featureObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        anime({
+                            targets: entry.target,
+                            opacity: [0, 1],
+                            translateY: [30, 0],
+                            duration: 500,
+                            easing: 'easeOutQuad'
+                        });
+                        featureObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            featureCards.forEach(card => {
+                featureObserver.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
